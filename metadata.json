@@ -1,0 +1,6 @@
+{
+  "name": "ClearMark Attendance",
+  "description": "Lightweight browser-based face recognition attendance tracker with working day overrides and monthly team progress reports.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
