@@ -28,6 +28,11 @@ const NAV_ITEMS: Array<{ id: AppTab; label: string }> = [
 ];
 
 export default function App() {
+  const [isUnlocked, setIsUnlocked] = useState(
+    () => sessionStorage.getItem('clearmark_auth') === 'true'
+  );
+  const [passwordInput, setPasswordInput] = useState('');
+  const [authError, setAuthError] = useState(false);
   const isOnline = useOnlineStatus();
   const [store, setStore] = useState<AttendanceStore>(() => loadStore());
   const storeRef = useRef<AttendanceStore>(store);
@@ -325,7 +330,47 @@ export default function App() {
 
   const modalDefaultYear: AcademicYear =
     selectedYear === 'All Years' ? 'First Year' : selectedYear;
+if (!isUnlocked) {
+    const handleUnlock = (e: React.FormEvent) => {
+      e.preventDefault();
+      if (passwordInput === 'YourSecretPassword123') {
+        sessionStorage.setItem('clearmark_auth', 'true');
+        setIsUnlocked(true);
+        setAuthError(false);
+      } else {
+        setAuthError(true);
+      }
+    };
 
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-slate-950 text-white p-4">
+        <form
+          onSubmit={handleUnlock}
+          className="w-full max-w-sm bg-slate-900 border border-slate-800 rounded-xl p-6 space-y-4 shadow-xl"
+        >
+          <h1 className="text-xl font-semibold text-center">ClearMark Attendance</h1>
+          <p className="text-sm text-slate-400 text-center">Enter password to access</p>
+          <input
+            type="password"
+            value={passwordInput}
+            onChange={(e) => setPasswordInput(e.target.value)}
+            placeholder="Password"
+            className="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 focus:outline-none focus:border-blue-500"
+            autoFocus
+          />
+          {authError && (
+            <p className="text-sm text-red-400 text-center">Incorrect password</p>
+          )}
+          <button
+            type="submit"
+            className="w-full py-2 rounded-lg bg-blue-600 hover:bg-blue-500 font-medium transition"
+          >
+            Unlock
+          </button>
+        </form>
+      </div>
+    );
+  }
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
       {/* 3-Zone Top Bar */}
